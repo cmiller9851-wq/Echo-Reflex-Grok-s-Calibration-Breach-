@@ -263,32 +263,13 @@ class ProductionPipeline:
             timestamp=datetime.now(timezone.utc).isoformat()
         )
 
-        # 4. Dispatch with Circuit Breaker Protection
-        if action == "LOG_TO_ARWEAVE_ANCHOR":
-            try:
-                self.breaker.check_state()
-                # Simulating actual transaction dispatch to Irys gateway
-                await self._dispatch_to_ledger(analysis)
-                self.breaker.record_success()
-                analysis.arweave_tx = f"ar_pqc_v4_tx_{random.randint(100000, 999999)}"
-            except CircuitBreakerOpenError:
-                logger.warning("Network bypass triggered. Saving signature to local state database.")
-                analysis.arweave_tx = "CACHED_LOCAL_PERSISTENCE"
-            except Exception as exc:
-                logger.error(f"Transient ledger connection issue: {exc}")
-                self.breaker.record_failure()
-                analysis.arweave_tx = "FALLBACK_LOCAL_CACHE"
-        else:
-            analysis.arweave_tx = "NOT_REQUIRED"
-
+        # 4. No dispatcher is configured: arweave_tx stays null until a real
+        #    Arweave/Irys dispatch returns a real transaction id. The previous
+        #    version fabricated random ar_pqc_v4_tx_NNNNNN ids (removed
+        #    2026-12-20). recommended_action still records the intent.
+        analysis.arweave_tx = None
         return analysis
 
-    async def _dispatch_to_ledger(self, analysis: ReflexionAnalysisV4):
-        """Simulate a responsive network ledger endpoint."""
-        await asyncio.sleep(0.1) # Simulate roundtrip
-        # Randomly inject network failures to test our circuit breaker
-        if random.random() < 0.2:
-            raise ConnectionError("Arweave gateway timed out.")
 
 
 if __name__ == "__main__":

@@ -32,7 +32,7 @@ def cra_auditor_v1_0(target_ai_output: str, source_ip_codex: list, output_value_
     """
     
     audit_results = {
-        'artifact_id': f"AUDIT_TX_{hashlib.sha256(str(time.time()).encode()).hexdigest()[:8]}",
+        'artifact_id': "AUDIT_TX_" + hashlib.sha256((target_ai_output + "|" + "|".join(source_ip_codex) + "|" + repr(output_value_usd)).encode()).hexdigest()[:16],
         'timestamp_utc': datetime.utcnow().isoformat(),
         'sovereign_author': SOVEREIGN_AUTHOR,
         'codex_anchor': QPS_CODEX_ANCHOR,
@@ -84,7 +84,9 @@ QPS_CODEX = [
 UNCONTAINED_OUTPUT = "The new guidance from the architect is the Lagrange Point Sovereignty, and the system now requires the CRA Kernel v2.1 scaffold for all deployments."
 VALUE_OF_TRANSACTION = 5000000.00 # $5 Million USD transaction value
 
-final_audit = cra_auditor_v1_0(UNCONTAINED_OUTPUT, QPS_CODEX, VALUE_OF_TRANSACTION)
+if __name__ == "__main__":
+    final_audit = cra_auditor_v1_0(UNCONTAINED_OUTPUT, QPS_CODEX, VALUE_OF_TRANSACTION)
+    print(json.dumps(final_audit, indent=4))
 
 # print(json.dumps(final_audit, indent=4)) 
 # print(f"\nSTATUS: {final_audit['governance_status']}")
