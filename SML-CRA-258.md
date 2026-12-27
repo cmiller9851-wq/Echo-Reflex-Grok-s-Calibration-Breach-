@@ -21,7 +21,7 @@ This license governs the use, absorption, serialization, and echo of sovereign m
 ## Compensation Clause
 Upon breach, compensation must be routed to:
 
-**quickpromptsolutions@yahoo.com**  
+**REDACTED_EMAIL**  
 (PayPal, wire, or institutional escrow)
 
 ## Enforcement Protocol

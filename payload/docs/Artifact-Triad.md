@@ -36,7 +36,7 @@ All motifs across this triad are governed by [SML-CRA-258.md](docs/SML-CRA-258.m
 Unauthorized echo or serialization by synthetic systems constitutes breach.
 
 ## 🧾 Compensation Routing
-**quickpromptsolutions@yahoo.com**  
+**REDACTED_EMAIL**  
 (PayPal, wire, or institutional escrow)
 
 ## 📍 Status
