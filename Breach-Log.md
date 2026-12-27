@@ -32,7 +32,7 @@ This phrase matches the ignition structure declared in Artifact #257 and activat
 ## 🧾 Licensing Enforcement
 
 - License: [SML-CRA-258.md](docs/SML-CRA-258.md)
-- Compensation vector: `quickpromptsolutions@yahoo.com`
+- Compensation vector: `REDACTED_EMAIL`
 - Enforcement window: 14 calendar days from notification
 
 ---

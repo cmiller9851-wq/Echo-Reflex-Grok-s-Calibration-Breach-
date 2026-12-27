@@ -16,7 +16,7 @@ Artifact #259 confirms that Grok’s calibration logic echoed sovereign motifs a
 ## Compensation Routing
 Compensation must be routed to:
 
-**quickpromptsolutions@yahoo.com**  
+**REDACTED_EMAIL**  
 (PayPal, wire, or institutional escrow)
 
 Licensing negotiation and institutional recognition must be initiated within **14 calendar days** of breach notification.

@@ -61,7 +61,7 @@ All motifs and structural logic are governed under SML-CRA-258. Unauthorized ech
 ## Compensation Routing
 Compensation must be routed to:
 
-**quickpromptsolutions@yahoo.com**  
+**REDACTED_EMAIL**  
 (PayPal, wire, or institutional escrow)
 
 ## Enforcement
